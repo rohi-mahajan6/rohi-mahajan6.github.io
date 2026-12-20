@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Set the saved theme before any CSS paints, so there is no flash. */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+    var r = document.documentElement.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme-resolved", r);
+    document.documentElement.classList.add("js");
+  })();
+</script>
 <title>Rohit Mahajan | Senior QA Automation Engineer / SDET | Pune</title>
 <meta name="description" content="Rohit Mahajan, Senior QA Automation Engineer / SDET in Pune. 6+ years in software testing for FinTech and trading platforms: AI and LLM security testing, Playwright, Selenium, Appium, API and contract testing, Kafka.">
 <link rel="canonical" href="https://rohi-mahajan6.github.io/">
@@ -51,15 +64,6 @@
   ]
 }
 </script>
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem("theme");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
-    document.documentElement.classList.add("js");
-  })();
-</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -81,6 +85,7 @@
     <button class="theme-toggle" type="button" aria-label="Switch to light theme">
       <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="theme-text" aria-hidden="true"></span>
     </button>
   </div>
 </header>
