@@ -19,7 +19,7 @@ const OPEN_SOURCE = [
  * Resume button. Put resume.pdf next to index.html, then set this to true.
  * (A flag instead of probing for the file, so a missing file never logs a 404.)
  */
-const HAS_RESUME = false;
+const HAS_RESUME = true;
 
 (function () {
   const root = document.documentElement;
