@@ -1,9 +1,27 @@
 /*
  * Open source contributions ("External reports").
- * Add one object per pull request. status is "open" or "merged".
+ * Add one object per pull request or issue. status is "open", "approved" or "merged".
  * If this list is empty, the Open source section and its tab are hidden.
  */
 const OPEN_SOURCE = [
+  {
+    project: "mohitsoni48/TurboLLM",
+    projectUrl: "https://github.com/mohitsoni48/TurboLLM",
+    pr: "PR #431",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/pull/431",
+    status: "approved",
+    summary:
+      "Added the first Playwright e2e tests for the Chat and Models screens, including checks on the live SSE stream, and an e2e typecheck in scripts/check.mjs.",
+  },
+  {
+    project: "mohitsoni48/TurboLLM",
+    projectUrl: "https://github.com/mohitsoni48/TurboLLM",
+    pr: "Issue #432",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/issues/432",
+    status: "open",
+    summary:
+      "Reported a \"Generating...\" race in new chats, reproduced with mocked responses (not yet confirmed with a real model).",
+  },
   {
     project: "Abhijayshah/English-Tutor-AI",
     projectUrl: "https://github.com/Abhijayshah/English-Tutor-AI",
@@ -69,7 +87,7 @@ const HAS_RESUME = true;
       pr.textContent = item.pr;
       const status = document.createElement("span");
       status.className = "stamp stamp-" + item.status;
-      status.textContent = item.status === "merged" ? "Merged" : "Open";
+      status.textContent = { merged: "Merged", approved: "Approved" }[item.status] || "Open";
       head.append(project, pr, status);
       const text = document.createElement("p");
       text.textContent = item.summary;

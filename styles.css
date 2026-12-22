@@ -223,6 +223,8 @@ a:hover { color: var(--red-text); }
 .ext-reports .stamp { transform: rotate(-3deg); font-size: 0.72rem; }
 .stamp-open { color: var(--red-text); }
 .stamp-merged { color: var(--green-text); }
+.stamp-approved { color: var(--green-text); }
+.ext-note { margin: 1.5rem 0 0; font-size: 0.9rem; }
 
 /* Contact */
 .file-report { border: 2px solid var(--ink); background: var(--card); box-shadow: 8px 8px 0 var(--shadow); padding: 2rem; max-width: 52rem; }
