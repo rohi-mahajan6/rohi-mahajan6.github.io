@@ -1,6 +1,8 @@
 /*
  * Open source contributions ("External reports").
- * Add one object per pull request or issue. status is "open", "approved" or "merged".
+ * Add one object per pull request. status is "open", "approved" or "merged".
+ * Bug reports to one project share an object and are listed in "issues".
+ * When the counts change, update the summary line (.ext-summary) in index.html.
  * If this list is empty, the Open source section and its tab are hidden.
  */
 const OPEN_SOURCE = [
@@ -9,18 +11,52 @@ const OPEN_SOURCE = [
     projectUrl: "https://github.com/mohitsoni48/TurboLLM",
     pr: "PR #431",
     prUrl: "https://github.com/mohitsoni48/TurboLLM/pull/431",
-    status: "approved",
+    status: "merged",
     summary:
       "Added the first Playwright e2e tests for the Chat and Models screens, including checks on the live SSE stream, and an e2e typecheck in scripts/check.mjs.",
   },
   {
     project: "mohitsoni48/TurboLLM",
     projectUrl: "https://github.com/mohitsoni48/TurboLLM",
-    pr: "Issue #432",
-    prUrl: "https://github.com/mohitsoni48/TurboLLM/issues/432",
+    pr: "PR #449",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/pull/449",
     status: "open",
     summary:
-      "Reported a \"Generating...\" race in new chats, reproduced with mocked responses (not yet confirmed with a real model).",
+      "Added an e2e test for a successful model load in the Models library: after Load, the row ends with Eject.",
+  },
+  {
+    project: "mohitsoni48/TurboLLM",
+    projectUrl: "https://github.com/mohitsoni48/TurboLLM",
+    pr: "PR #455",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/pull/455",
+    status: "open",
+    summary:
+      "Added API key tests on the public /v1 routes: missing, wrong, created and revoked keys, from the LAN and on the same machine.",
+  },
+  {
+    project: "mohitsoni48/TurboLLM",
+    projectUrl: "https://github.com/mohitsoni48/TurboLLM",
+    pr: "PR #458",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/pull/458",
+    status: "open",
+    summary:
+      "Added tests for a whole Claude Code tool turn on /v1/messages: tool call, tool result and final answer, streamed and not streamed.",
+  },
+  {
+    project: "mohitsoni48/TurboLLM",
+    projectUrl: "https://github.com/mohitsoni48/TurboLLM",
+    pr: "7 bug reports",
+    prUrl: "https://github.com/mohitsoni48/TurboLLM/issues?q=is%3Aissue+author%3Arohi-mahajan6",
+    status: "open",
+    issues: [
+      { id: "#432", url: "https://github.com/mohitsoni48/TurboLLM/issues/432", title: "New chat can stay on \"Generating...\" after the reply is done (reproduced with mocked responses only)" },
+      { id: "#448", url: "https://github.com/mohitsoni48/TurboLLM/issues/448", title: "Model row can stay on \"Load\" after switching models while the events stream is down" },
+      { id: "#452", url: "https://github.com/mohitsoni48/TurboLLM/issues/452", title: "/v1/chat/completions answers a claude- model id with whichever model is loaded" },
+      { id: "#453", url: "https://github.com/mohitsoni48/TurboLLM/issues/453", title: "Some invalid /v1 request bodies get a 500 instead of a 400" },
+      { id: "#454", url: "https://github.com/mohitsoni48/TurboLLM/issues/454", title: "/v1/messages/count_tokens leaves out tools and the chat template, so it counts too few tokens" },
+      { id: "#456", url: "https://github.com/mohitsoni48/TurboLLM/issues/456", title: "A DFlash draft GGUF is listed as a normal model, and Load fails" },
+      { id: "#457", url: "https://github.com/mohitsoni48/TurboLLM/issues/457", title: "Older NVIDIA GPUs get a CUDA 13 build that cannot run on them, and every load crashes" },
+    ],
   },
   {
     project: "Abhijayshah/English-Tutor-AI",
@@ -89,9 +125,25 @@ const HAS_RESUME = true;
       status.className = "stamp stamp-" + item.status;
       status.textContent = { merged: "Merged", approved: "Approved" }[item.status] || "Open";
       head.append(project, pr, status);
-      const text = document.createElement("p");
-      text.textContent = item.summary;
-      li.append(head, text);
+      li.append(head);
+      if (item.summary) {
+        const text = document.createElement("p");
+        text.textContent = item.summary;
+        li.append(text);
+      }
+      if (item.issues) {
+        const issues = document.createElement("ul");
+        issues.className = "ext-issues";
+        item.issues.forEach(function (issue) {
+          const row = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = issue.url;
+          link.textContent = issue.id;
+          row.append(link, " " + issue.title);
+          issues.append(row);
+        });
+        li.append(issues);
+      }
       list.append(li);
     });
   }

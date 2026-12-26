@@ -217,13 +217,15 @@ a:hover { color: var(--red-text); }
 
 /* External reports */
 .ext-reports { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; max-width: 60rem; }
-.ext-reports li { background: var(--card); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 1.1rem 1.25rem; }
+.ext-reports > li { background: var(--card); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 1.1rem 1.25rem; }
 .ext-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin: 0 0 0.5rem; font-weight: 600; }
 .ext-reports p { margin: 0; font-size: 0.9rem; }
 .ext-reports .stamp { transform: rotate(-3deg); font-size: 0.72rem; }
 .stamp-open { color: var(--red-text); }
 .stamp-merged { color: var(--green-text); }
 .stamp-approved { color: var(--green-text); }
+.ext-issues { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+.ext-summary { margin: 0 0 1.25rem; font-weight: 600; }
 .ext-note { margin: 1.5rem 0 0; font-size: 0.9rem; }
 
 /* Contact */
